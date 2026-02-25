@@ -20,16 +20,16 @@
 
 // ** Database settings - You can get this info from your web host ** //
 /** The name of the database for WordPress */
-define( 'DB_NAME', 'noithat' );
+define( 'DB_NAME', 'sunbeau1_noithatnhan' );
 
 /** Database username */
-define( 'DB_USER', 'root' );
+define( 'DB_USER', 'sunbeau1_noithatnhan' );
 
 /** Database password */
-define( 'DB_PASSWORD', '' );
+define( 'DB_PASSWORD', 'zxcv123456a@' );
 
 /** Database hostname */
-define( 'DB_HOST', '127.0.0.1:8009' );
+define( 'DB_HOST', '103.200.23.139' );
 
 /** Database charset to use in creating database tables. */
 define( 'DB_CHARSET', 'utf8mb4' );

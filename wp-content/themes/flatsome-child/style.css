@@ -6,11 +6,412 @@ Template: flatsome
 Version: 3.0
 */
 
-/*************** ADD CUSTOM CSS HERE.   ***************/
+/* ============================================================
+   BEPXINHONLINE.COM CLONE - Custom Styles
+   ============================================================ */
 
+/* ----- CSS Variables ----- */
+:root {
+  --bx-green: #3e9b35;
+  --bx-green-dark: #2d7a28;
+  --bx-dark: #1d2328;
+  --bx-white: #ffffff;
+  --bx-gray: #f5f5f5;
+  --bx-text: #333333;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+/* Top header - logo left, search + hotline right */
+.header-main {
+  background: var(--bx-white) !important;
+  border-bottom: 1px solid #eee;
+}
+
+.header-main .flex-col.logo img {
+  max-height: 70px;
+}
+
+/* Hotline styling */
+.header-contact-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-contact-wrapper .hotline-item {
+  text-align: center;
+}
+
+.header-contact-wrapper .hotline-label {
+  font-size: 12px;
+  color: #666;
+  display: block;
+}
+
+.header-contact-wrapper .hotline-number {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--bx-green);
+}
+
+/* Showroom button in header */
+.btn-showroom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border: 2px solid var(--bx-green);
+  color: var(--bx-green);
+  font-weight: 700;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-showroom:hover {
+  background: var(--bx-green);
+  color: #fff;
+}
+
+/* ============================================================
+   NAVIGATION MENU (green bar)
+   ============================================================ */
+
+.header-bottom {
+  background: var(--bx-green) !important;
+}
+
+.header-bottom .nav > li > a {
+  color: var(--bx-white) !important;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  padding: 12px 18px !important;
+  transition: background 0.3s ease;
+}
+
+.header-bottom .nav > li > a:hover,
+.header-bottom .nav > li.active > a,
+.header-bottom .nav > li.current-menu-item > a {
+  background: var(--bx-green-dark) !important;
+}
+
+/* Sticky header nav */
+.stuck .header-bottom {
+  background: var(--bx-green) !important;
+}
+
+/* ============================================================
+   HERO BANNER / SLIDER
+   ============================================================ */
+
+.ux-banner {
+  overflow: hidden;
+}
+
+/* ============================================================
+   SECTION HEADINGS
+   ============================================================ */
+
+.section-title-green {
+  background: var(--bx-green);
+  padding: 12px 30px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.section-title-green h2 {
+  color: #fff;
+  margin: 0;
+  font-size: 1.8em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   PRODUCT CARDS (Sản phẩm chính)
+   ============================================================ */
+
+.product-category-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-category-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-category-card:hover img {
+  transform: scale(1.05);
+}
+
+.product-category-card .card-label {
+  display: block;
+  text-align: center;
+  padding: 12px;
+  background: var(--bx-white);
+  border: 2px solid var(--bx-green);
+  color: var(--bx-green);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.product-category-card:hover .card-label {
+  background: var(--bx-green);
+  color: #fff;
+}
+
+/* ============================================================
+   FEATURED BOXES (Chính sách)
+   ============================================================ */
+
+.featured-box .icon-inner {
+  color: var(--bx-green) !important;
+}
+
+.featured-box .featured-box-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bx-text);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   TAB GROUP (Công trình thi công)
+   ============================================================ */
+
+.tabbed-content .nav-pills > li > a {
+  border: 2px solid var(--bx-green) !important;
+  color: var(--bx-green) !important;
+  border-radius: 25px !important;
+  padding: 8px 20px !important;
+  margin: 4px !important;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.tabbed-content .nav-pills > li.active > a,
+.tabbed-content .nav-pills > li > a:hover {
+  background: var(--bx-green) !important;
+  color: #fff !important;
+}
+
+/* ============================================================
+   BLOG POSTS GRID (Tin tức)
+   ============================================================ */
+
+.box-blog-post .box-text {
+  padding: 15px;
+}
+
+.box-blog-post .box-text h5 {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.box-blog-post .box-text .from_the_blog_excerpt {
+  font-size: 13px;
+  color: #666;
+}
+
+.box-blog-post .button.is-outline {
+  border-color: var(--bx-green);
+  color: var(--bx-green);
+}
+
+.box-blog-post .button.is-outline:hover {
+  background: var(--bx-green);
+  color: #fff;
+}
+
+/* ============================================================
+   PARTNERS SECTION
+   ============================================================ */
+
+.partners-section img {
+  max-height: 60px;
+  filter: grayscale(50%);
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.partners-section img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer-1 {
+  background: var(--bx-dark) !important;
+}
+
+.footer-1, .footer-1 a,
+.footer-1 h4, .footer-1 h5,
+.footer-1 .widget-title {
+  color: #ddd !important;
+}
+
+.footer-1 a:hover {
+  color: var(--bx-green) !important;
+}
+
+.footer-1 .widget-title {
+  text-transform: uppercase;
+  font-size: 16px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--bx-green);
+}
+
+/* ============================================================
+   FLOATING BUTTONS (Zalo + Phone)
+   ============================================================ */
+
+.floating-buttons {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.floating-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  text-decoration: none !important;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: floating-pulse 2s infinite;
+}
+
+.floating-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.floating-btn-phone {
+  background: var(--bx-green);
+}
+
+.floating-btn-zalo {
+  background: #0068ff;
+}
+
+.floating-btn-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+@keyframes floating-pulse {
+  0% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25); }
+  50% { box-shadow: 0 4px 25px rgba(62, 155, 53, 0.5); }
+  100% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25); }
+}
+
+/* ============================================================
+   SCROLL TO TOP
+   ============================================================ */
+
+.back-to-top {
+  background: var(--bx-green) !important;
+}
+
+/* ============================================================
+   GLOBAL BUTTONS
+   ============================================================ */
+
+.button.success,
+.button.alt,
+.button.primary {
+  background-color: var(--bx-green) !important;
+}
+
+.button.success:hover,
+.button.alt:hover,
+.button.primary:hover {
+  background-color: var(--bx-green-dark) !important;
+}
+
+/* WooCommerce */
+.woocommerce .button.add_to_cart_button,
+.woocommerce .button.checkout {
+  background-color: var(--bx-green) !important;
+}
+
+/* ============================================================
+   PAGE TITLE BANNER
+   ============================================================ */
+
+.page-title {
+  background: var(--bx-green) !important;
+  padding: 40px 0;
+}
+
+.page-title h1 {
+  color: #fff;
+  font-size: 2em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   RESPONSIVE (Mobile)
+   ============================================================ */
 
 @media only screen and (max-width: 48em) {
-/*************** ADD MOBILE ONLY CSS HERE  ***************/
+  .header-contact-wrapper {
+    display: none;
+  }
 
+  .floating-btn span:not(.floating-btn-icon) {
+    display: none;
+  }
 
+  .floating-btn {
+    padding: 12px;
+    border-radius: 50%;
+  }
+
+  .floating-buttons {
+    bottom: 15px;
+    left: 15px;
+    gap: 10px;
+  }
+
+  .tabbed-content .nav-pills > li > a {
+    font-size: 12px;
+    padding: 6px 12px !important;
+  }
 }
