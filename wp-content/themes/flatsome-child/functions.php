@@ -35,10 +35,6 @@ function bepxinh_header_contact_shortcode() {
     ?>
     <div class="header-contact-wrapper">
         <div class="hotline-item">
-            <span class="hotline-label">Hotline kỹ thuật</span>
-            <a href="tel:0389922897" class="hotline-number">0389.922.897</a>
-        </div>
-        <div class="hotline-item">
             <span class="hotline-label">Hotline hỗ trợ</span>
             <a href="tel:0906820897" class="hotline-number">0906.820.897</a>
         </div>
