@@ -1,0 +1,5 @@
+# Local Development Performance Fixes
+wp-content/object-cache.php
+wp-content/cache/
+wp-content/mu-plugins/optimize-heartbeat.php
+wp-content/mu-plugins/crypto-polyfill.php
