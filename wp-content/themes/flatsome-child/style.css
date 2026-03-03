@@ -1,417 +1,514 @@
 /*
-Theme Name: Flatsome Child
-Description: This is a child theme for Flatsome Theme
-Author: UX Themes
-Template: flatsome
-Version: 3.0
+ Theme Name:   Flatsome Child
+ Template:     flatsome
+ Description:  Bepxinhonline.com Clone
+ Version:      1.0.0
 */
 
 /* ============================================================
    BEPXINHONLINE.COM CLONE - Custom Styles
+   Primary Color: #00a651 (Green)
    ============================================================ */
 
-/* ----- CSS Variables ----- */
+/* ---- GLOBAL ---- */
 :root {
-  --bx-green: #3e9b35;
-  --bx-green-dark: #2d7a28;
-  --bx-dark: #1d2328;
-  --bx-white: #ffffff;
-  --bx-gray: #f5f5f5;
-  --bx-text: #333333;
+    --bx-green: #00a651;
+    --bx-green-dark: #008c44;
+    --bx-red: #e30613;
+    --bx-dark: #222222;
+    --bx-gray: #333333;
 }
 
-/* ============================================================
-   HEADER
-   ============================================================ */
+body {
+    font-family: 'Roboto', sans-serif;
+}
 
-/* Top header - logo left, search + hotline right */
+a:hover { color: var(--bx-green); }
+
+/* ---- PRIMARY COLOR OVERRIDES ---- */
+.button.primary,
+button.primary,
+input[type="submit"].primary,
+.primary.is-outline:hover,
+.primary.is-outline:focus {
+    background-color: var(--bx-green) !important;
+    border-color: var(--bx-green) !important;
+}
+
+.badge-outline .badge {
+    border-color: var(--bx-green) !important;
+    color: var(--bx-green) !important;
+}
+
+/* ---- TOP BAR ---- */
+.header-top {
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+/* ---- HEADER MAIN ---- */
 .header-main {
-  background: var(--bx-white) !important;
-  border-bottom: 1px solid #eee;
+    padding: 10px 0;
 }
 
-.header-main .flex-col.logo img {
-  max-height: 70px;
+.header-logo img {
+    max-height: 60px;
+}
+
+/* Search bar styling */
+.header-search .search-field {
+    border: 2px solid var(--bx-green) !important;
+    border-radius: 4px 0 0 4px;
+}
+
+.header-search .ux-search-submit {
+    background-color: var(--bx-green) !important;
+    border-color: var(--bx-green) !important;
+    color: #fff !important;
+    border-radius: 0 4px 4px 0;
 }
 
 /* Hotline styling */
 .header-contact-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
-.header-contact-wrapper .hotline-item {
-  text-align: center;
+.hotline-item {
+    text-align: center;
 }
 
-.header-contact-wrapper .hotline-label {
-  font-size: 12px;
-  color: #666;
-  display: block;
+.hotline-label {
+    display: block;
+    color: var(--bx-green);
+    font-size: 12px;
+    font-weight: 500;
 }
 
-.header-contact-wrapper .hotline-number {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--bx-green);
+.hotline-number {
+    display: block;
+    color: var(--bx-red) !important;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
-/* Showroom button in header */
+.hotline-number:hover {
+    color: var(--bx-green) !important;
+}
+
+/* Showroom button */
 .btn-showroom {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 18px;
-  border: 2px solid var(--bx-green);
-  color: var(--bx-green);
-  font-weight: 700;
-  border-radius: 4px;
-  text-decoration: none;
-  transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: var(--bx-green);
+    color: #fff !important;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    text-decoration: none;
 }
 
 .btn-showroom:hover {
-  background: var(--bx-green);
-  color: #fff;
+    background-color: var(--bx-green-dark);
+    color: #fff !important;
 }
 
-/* ============================================================
-   NAVIGATION MENU (green bar)
-   ============================================================ */
-
+/* ---- NAVIGATION ---- */
 .header-bottom {
-  background: var(--bx-green) !important;
+    background-color: var(--bx-green) !important;
 }
 
 .header-bottom .nav > li > a {
-  color: var(--bx-white) !important;
-  text-transform: uppercase;
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.5px;
-  padding: 12px 18px !important;
-  transition: background 0.3s ease;
+    color: #fff !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
 }
 
 .header-bottom .nav > li > a:hover,
 .header-bottom .nav > li.active > a,
 .header-bottom .nav > li.current-menu-item > a {
-  background: var(--bx-green-dark) !important;
+    background-color: var(--bx-green-dark) !important;
+    color: #fff !important;
 }
 
-/* Sticky header nav */
-.stuck .header-bottom {
-  background: var(--bx-green) !important;
+.header-bottom .nav > li > a::after {
+    color: #fff !important;
 }
 
-/* ============================================================
-   HERO BANNER / SLIDER
-   ============================================================ */
-
-.ux-banner {
-  overflow: hidden;
+/* Hide cart from header */
+.header-cart-link,
+.cart-icon {
+    /* display: none !important; */ /* Uncomment to hide cart */
 }
 
-/* ============================================================
-   SECTION HEADINGS
-   ============================================================ */
-
-.section-title-green {
-  background: var(--bx-green);
-  padding: 12px 30px;
-  text-align: center;
-  border-radius: 4px;
+/* ---- HERO SLIDER ---- */
+.home-slider .flickity-page-dots .dot {
+    background: var(--bx-green);
 }
 
-.section-title-green h2 {
-  color: #fff;
-  margin: 0;
-  font-size: 1.8em;
-  text-transform: uppercase;
+.home-slider .flickity-prev-next-button {
+    background: rgba(0,166,81,0.7);
+    color: #fff;
 }
 
-/* ============================================================
-   PRODUCT CARDS (Sản phẩm chính)
-   ============================================================ */
-
-.product-category-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 6px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* ---- SẢN PHẨM CHÍNH Section ---- */
+.section-san-pham-chinh h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 30px;
+    text-transform: uppercase;
 }
 
-.product-category-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+.product-cat-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
 }
 
-.product-category-card img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  transition: transform 0.5s ease;
+.product-cat-box:hover {
+    transform: translateY(-5px);
 }
 
-.product-category-card:hover img {
-  transform: scale(1.05);
+.product-cat-box img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
 }
 
-.product-category-card .card-label {
-  display: block;
-  text-align: center;
-  padding: 12px;
-  background: var(--bx-white);
-  border: 2px solid var(--bx-green);
-  color: var(--bx-green);
-  font-weight: 700;
-  font-size: 13px;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
+.product-cat-box .cat-label {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    border: 2px solid var(--bx-green);
+    color: var(--bx-green);
+    border-radius: 4px;
+    margin: 10px;
+    transition: all 0.3s;
 }
 
-.product-category-card:hover .card-label {
-  background: var(--bx-green);
-  color: #fff;
+.product-cat-box:hover .cat-label {
+    background-color: var(--bx-green);
+    color: #fff;
 }
 
-/* ============================================================
-   FEATURED BOXES (Chính sách)
-   ============================================================ */
-
-.featured-box .icon-inner {
-  color: var(--bx-green) !important;
+/* ---- USP Section (4 commitments) ---- */
+.section-usp {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    padding: 50px 0;
 }
 
-.featured-box .featured-box-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--bx-text);
-  text-transform: uppercase;
+.section-usp::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
 }
 
-/* ============================================================
-   TAB GROUP (Công trình thi công)
-   ============================================================ */
-
-.tabbed-content .nav-pills > li > a {
-  border: 2px solid var(--bx-green) !important;
-  color: var(--bx-green) !important;
-  border-radius: 25px !important;
-  padding: 8px 20px !important;
-  margin: 4px !important;
-  font-weight: 600;
-  transition: all 0.3s ease;
+.section-usp .container {
+    position: relative;
+    z-index: 1;
 }
 
-.tabbed-content .nav-pills > li.active > a,
-.tabbed-content .nav-pills > li > a:hover {
-  background: var(--bx-green) !important;
-  color: #fff !important;
+.usp-item {
+    text-align: center;
+    color: #fff;
+    padding: 20px;
 }
 
-/* ============================================================
-   BLOG POSTS GRID (Tin tức)
-   ============================================================ */
-
-.box-blog-post .box-text {
-  padding: 15px;
+.usp-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--bx-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 32px;
 }
 
-.box-blog-post .box-text h5 {
-  font-size: 14px;
-  line-height: 1.4;
+.usp-item h4 {
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
 }
 
-.box-blog-post .box-text .from_the_blog_excerpt {
-  font-size: 13px;
-  color: #666;
+.usp-item p {
+    color: #ccc;
+    font-size: 13px;
 }
 
-.box-blog-post .button.is-outline {
-  border-color: var(--bx-green);
-  color: var(--bx-green);
+/* ---- CÔNG TRÌNH THI CÔNG Section ---- */
+.section-cong-trinh h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    margin-bottom: 30px;
 }
 
-.box-blog-post .button.is-outline:hover {
-  background: var(--bx-green);
-  color: #fff;
+.section-cong-trinh .tabbed-content .nav-tabs {
+    justify-content: center;
+    border-bottom: 2px solid #eee;
 }
 
-/* ============================================================
-   PARTNERS SECTION
-   ============================================================ */
-
-.partners-section img {
-  max-height: 60px;
-  filter: grayscale(50%);
-  opacity: 0.8;
-  transition: all 0.3s ease;
+.section-cong-trinh .tabbed-content .nav-tabs li a {
+    color: #666;
+    font-weight: 500;
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    transition: all 0.3s;
 }
 
-.partners-section img:hover {
-  filter: grayscale(0%);
-  opacity: 1;
+.section-cong-trinh .tabbed-content .nav-tabs li.active a,
+.section-cong-trinh .tabbed-content .nav-tabs li a:hover {
+    color: var(--bx-green);
+    border-color: var(--bx-green);
 }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
-
-.footer-1 {
-  background: var(--bx-dark) !important;
+/* ---- TIN TỨC Section ---- */
+.section-tin-tuc h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 30px;
 }
 
-.footer-1, .footer-1 a,
-.footer-1 h4, .footer-1 h5,
-.footer-1 .widget-title {
-  color: #ddd !important;
+.section-tin-tuc .post-item {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s;
 }
 
-.footer-1 a:hover {
-  color: var(--bx-green) !important;
+.section-tin-tuc .post-item:hover {
+    transform: translateY(-5px);
 }
 
-.footer-1 .widget-title {
-  text-transform: uppercase;
-  font-size: 16px;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--bx-green);
+/* ---- ĐỐI TÁC Section ---- */
+.section-doi-tac {
+    padding: 40px 0;
+    background-color: #f9f9f9;
 }
 
-/* ============================================================
-   FLOATING BUTTONS (Zalo + Phone)
-   ============================================================ */
+.section-doi-tac h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
 
+.partner-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    filter: grayscale(0.3);
+    transition: filter 0.3s;
+}
+
+.partner-logo:hover {
+    filter: grayscale(0);
+}
+
+/* ---- FOOTER ---- */
+.bx-footer-content {
+    background-color: var(--bx-dark);
+    color: #ccc;
+    padding: 40px 0;
+}
+
+.bx-footer-content .widget-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--bx-green);
+}
+
+.bx-footer-content p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.bx-footer-content a {
+    color: #ccc;
+    transition: color 0.3s;
+}
+
+.bx-footer-content a:hover {
+    color: var(--bx-green);
+}
+
+.bx-footer-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.bx-footer-content ul li {
+    padding: 5px 0;
+    border-bottom: 1px dashed #444;
+}
+
+.bx-footer-content ul li a::before {
+    content: '› ';
+    color: var(--bx-green);
+}
+
+/* Footer bottom bar */
+.absolute-footer {
+    background-color: #111 !important;
+    color: #888;
+    font-size: 12px;
+}
+
+/* Override Flatsome default footer */
+#footer {
+    background-color: var(--bx-dark) !important;
+}
+
+.footer-widgets {
+    background-color: var(--bx-dark) !important;
+}
+
+/* ---- FLOATING BUTTONS ---- */
 .floating-buttons {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .floating-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
-  border-radius: 50px;
-  text-decoration: none !important;
-  font-weight: 700;
-  font-size: 16px;
-  color: #fff !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  animation: floating-pulse 2s infinite;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: #fff !important;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+    animation: bx-pulse 2s infinite;
 }
 
 .floating-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+    color: #fff !important;
 }
 
 .floating-btn-phone {
-  background: var(--bx-green);
+    background: linear-gradient(135deg, #00a651, #008c44);
 }
 
 .floating-btn-zalo {
-  background: #0068ff;
+    background: linear-gradient(135deg, #0068ff, #0050cc);
 }
 
 .floating-btn-icon {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
+    font-size: 18px;
 }
 
-@keyframes floating-pulse {
-  0% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25); }
-  50% { box-shadow: 0 4px 25px rgba(62, 155, 53, 0.5); }
-  100% { box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25); }
+@keyframes bx-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,166,81,0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(0,166,81,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,166,81,0); }
 }
 
-/* ============================================================
-   SCROLL TO TOP
-   ============================================================ */
+/* ---- FLATSOME OVERRIDES ---- */
+.badge-inner {
+    background-color: var(--bx-green) !important;
+}
 
+.star-rating span::before {
+    color: #f5a623 !important;
+}
+
+.price ins {
+    color: var(--bx-red);
+}
+
+.button.checkout,
+.button.alt {
+    background-color: var(--bx-green) !important;
+}
+
+/* Tabs on homepage */
+.tabbed-content .nav-tabs li.active a {
+    color: var(--bx-green) !important;
+    border-color: var(--bx-green) !important;
+}
+
+/* Back to top button */
 .back-to-top {
-  background: var(--bx-green) !important;
+    background-color: var(--bx-green) !important;
 }
 
-/* ============================================================
-   GLOBAL BUTTONS
-   ============================================================ */
-
-.button.success,
-.button.alt,
-.button.primary {
-  background-color: var(--bx-green) !important;
+/* ---- RESPONSIVE ---- */
+@media (max-width: 849px) {
+    .header-contact-wrapper {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .hotline-number {
+        font-size: 15px;
+    }
+    
+    .btn-showroom {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+    
+    .usp-item {
+        margin-bottom: 20px;
+    }
+    
+    .product-cat-box img {
+        height: 180px;
+    }
 }
 
-.button.success:hover,
-.button.alt:hover,
-.button.primary:hover {
-  background-color: var(--bx-green-dark) !important;
-}
-
-/* WooCommerce */
-.woocommerce .button.add_to_cart_button,
-.woocommerce .button.checkout {
-  background-color: var(--bx-green) !important;
-}
-
-/* ============================================================
-   PAGE TITLE BANNER
-   ============================================================ */
-
-.page-title {
-  background: var(--bx-green) !important;
-  padding: 40px 0;
-}
-
-.page-title h1 {
-  color: #fff;
-  font-size: 2em;
-  text-transform: uppercase;
-}
-
-/* ============================================================
-   RESPONSIVE (Mobile)
-   ============================================================ */
-
-@media only screen and (max-width: 48em) {
-  .header-contact-wrapper {
-    display: none;
-  }
-
-  .floating-btn span:not(.floating-btn-icon) {
-    display: none;
-  }
-
-  .floating-btn {
-    padding: 12px;
-    border-radius: 50%;
-  }
-
-  .floating-buttons {
-    bottom: 15px;
-    left: 15px;
-    gap: 10px;
-  }
-
-  .tabbed-content .nav-pills > li > a {
-    font-size: 12px;
-    padding: 6px 12px !important;
-  }
+@media (max-width: 549px) {
+    .floating-btn span:not(.floating-btn-icon) {
+        display: none;
+    }
+    
+    .floating-btn {
+        padding: 12px;
+        border-radius: 50%;
+    }
 }
