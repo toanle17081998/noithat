@@ -134,7 +134,6 @@ add_action('wp_footer', 'bepxinh_facebook_sdk');
  * Remove default Flatsome footer widget areas output
  */
 function bepxinh_remove_default_footer() {
-    // Remove default footer widgets if they exist
     remove_action('flatsome_footer', 'flatsome_footer_widgets');
 }
 add_action('after_setup_theme', 'bepxinh_remove_default_footer', 20);
